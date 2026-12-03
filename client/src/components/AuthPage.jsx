@@ -36,6 +36,9 @@ function AuthPage({ signup = false }) {
       );
 
       localStorage.setItem("studyToken", data.token);
+      if (data.refreshToken) {
+        localStorage.setItem("studyRefreshToken", data.refreshToken);
+      }
       localStorage.setItem("studyUser", JSON.stringify(data.user));
       navigate("/");
     } catch (err) {

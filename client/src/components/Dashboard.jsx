@@ -119,8 +119,20 @@ function Dashboard() {
     }
   }
 
-  function logout() {
+  async function logout() {
+    const refreshToken = localStorage.getItem("studyRefreshToken");
+    try {
+      if (refreshToken) {
+        await apiRequest("/auth/logout", {
+          method: "POST",
+          body: JSON.stringify({ refreshToken })
+        });
+      }
+    } catch {
+      // Ignore logout network errors and clear local session anyway
+    }
     localStorage.removeItem("studyToken");
+    localStorage.removeItem("studyRefreshToken");
     localStorage.removeItem("studyUser");
     navigate("/login");
   }

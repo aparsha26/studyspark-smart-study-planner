@@ -1,4 +1,3 @@
-
 * {
   box-sizing: border-box;
 }
@@ -87,7 +86,8 @@ header p {
   margin-bottom: 28px;
 }
 
-.stat, .task-section {
+.stat,
+.task-section {
   background: white;
   padding: 22px;
   border-radius: 15px;
@@ -241,7 +241,7 @@ footer {
   margin: 0;
 }
 
-.auth-card > p {
+.auth-card>p {
   text-align: center;
   color: #666;
 }
