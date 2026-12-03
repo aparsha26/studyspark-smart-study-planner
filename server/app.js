@@ -9,12 +9,25 @@ import { notFound, errorHandler } from "./middleware/errorMiddleware.js";
 
 const app = express();
 
+app.set("trust proxy", 1);
+
 app.use(helmet({
   crossOriginResourcePolicy: false
 }));
 
+const allowedOrigins = [
+  process.env.CLIENT_URL?.replace(/\/+$/, ""),
+  "http://localhost:5173",
+  "http://127.0.0.1:5173"
+].filter(Boolean);
+
 app.use(cors({
-  origin: [process.env.CLIENT_URL, "http://localhost:5173", "http://127.0.0.1:5173"].filter(Boolean)
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin) || origin.endsWith(".vercel.app")) {
+      return callback(null, true);
+    }
+    return callback(new Error("Not allowed by CORS"));
+  }
 }));
 
 app.use(express.json());

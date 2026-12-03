@@ -1,4 +1,5 @@
-const API = import.meta.env.VITE_API_URL || "http://localhost:5001/api";
+const rawApi = (import.meta.env.VITE_API_URL || "http://localhost:5001/api").replace(/\/+$/, "");
+const API = rawApi.endsWith("/api") ? rawApi : `${rawApi}/api`;
 
 let refreshPromise = null;
 
